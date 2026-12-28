@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPA 薬剤師クイズ</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #f2f7f8;
+  margin: 0;
+  padding: 24px 16px;
+  color: #263b45;
+}
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 3px 15px #0001;
+}
+h1 { color: #247b83; font-size: 24px; }
+.question { font-size: 18px; font-weight: bold; line-height: 1.7; }
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #b9d4d7;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+button:hover { background: #eaf5f5; }
+#result { margin-top: 20px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>MedPharm Academy</h1>
+  <p>薬剤師向け学習アプリ</p>
+  <hr>
+  <p>問題 1 / 1000</p>
+  <div class="question">
+    Q. ワルファリンの抗凝固作用に関係するビタミンはどれか？
+  </div>
+  <div id="choices">
+    <button onclick="answer(0)">① ビタミンA</button>
+    <button onclick="answer(1)">② ビタミンB12</button>
+    <button onclick="answer(2)">③ ビタミンC</button>
+    <button onclick="answer(3)">④ ビタミンK</button>
+  </div>
+  <div id="result"></div>
+</div>
+<script>
+function answer(choice) {
+  const result = document.getElementById("result");
+  if (choice === 3) {
+    result.innerHTML = "<h3>正解！⭕</h3>ワルファリンはビタミンK依存性凝固因子の産生を抑制します。";
+  } else {
+    result.innerHTML = "<h3>不正解！</h3>正解は④ ビタミンKです。";
+  }
+  document.querySelectorAll("#choices button").forEach(b => b.disabled = true);
+}
+</script>
+</body>
+</html>
