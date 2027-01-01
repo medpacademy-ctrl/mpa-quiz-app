@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MPA 薬剤師クイズ</title>
+<title>MPA Learning | 内服抗がん剤</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png?v=4">
 <meta name="theme-color" content="#eaf5f8">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MPA Learning">
 <style>
 :root{--ink:#203d4d;--muted:#647f8a;--brand:#157e91;--dark:#0d5269;--bg:#f1f7f9;--line:#dbe8ed;--white:#fff;--ok:#147552;--bad:#ac414a;--shadow:0 10px 32px #254c6610;--radius:18px}
 *{box-sizing:border-box}
@@ -15,7 +16,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino 
 button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #329db8;outline-offset:3px}button,a{-webkit-tap-highlight-color:transparent}
 .wrap{max-width:750px;margin:0 auto;padding:0 20px 110px}
 header{display:flex;justify-content:space-between;align-items:center;padding:24px 0 18px;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;box-shadow:0 3px 12px #2a627023}.brand strong{display:block;font-size:16px;letter-spacing:.02em;line-height:1.35}.brand small{font-size:11px;color:var(--muted)}.demo{font-size:11px;font-weight:700;border-radius:30px;color:#77531c;background:#fff3d9;padding:3px 10px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand img{flex-shrink:0;width:62px;height:62px;border-radius:12px;object-fit:cover;box-shadow:0 3px 12px #2a627023}.brand strong{display:block;font-size:16px;letter-spacing:.02em;line-height:1.35}.brand small{font-size:11px;color:var(--muted)}.demo{font-size:11px;font-weight:700;border-radius:30px;color:#77531c;background:#fff3d9;padding:3px 10px;white-space:nowrap}
 h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.4;letter-spacing:.015em}h2{font-size:18px}h3{font-size:15px}.muted{color:var(--muted);font-size:13px}.tiny{font-size:12px;color:var(--muted)}
 .hero{background:linear-gradient(115deg,#0c4d66,#187f93);color:white;padding:26px;border-radius:22px;box-shadow:0 10px 30px #154c6a24;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff24;border-radius:50%;right:-45px;top:-55px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 50px #ffffff09;pointer-events:none}.hero p{color:#d5ecf3;font-size:13px;margin-top:5px}.hero>.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:24px}.hero-stats span{font-size:11px;color:#cceaf0;display:block}.hero-stats b{font-size:26px;letter-spacing:-.03em}.hero-stats small{font-size:12px}.progress{height:7px;background:#ffffff30;border-radius:20px;overflow:hidden;margin-top:16px}.progress i{display:block;height:100%;background:#a8e5e8;border-radius:inherit;transition:width .2s}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 10px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:12px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode{text-align:left;border:1px solid var(--line);background:white;border-radius:16px;min-height:120px;padding:18px;display:flex;flex-direction:column;gap:4px;color:var(--ink);box-shadow:var(--shadow)}.mode:hover{border-color:var(--brand)}.mode .symbol{display:inline-flex;align-items:center;justify-content:center;background:#e3f3f6;color:var(--brand);border-radius:10px;width:36px;height:36px;font-size:19px;font-weight:800;margin-bottom:6px}.mode strong{font-size:15px}.mode small{font-size:12px;color:var(--muted)}.primary,.secondary,.danger{display:block;width:100%;padding:13px 17px;border-radius:12px;font-weight:700;text-align:center;border:1px solid transparent;line-height:1.5}.primary{background:var(--dark);color:white}.primary:hover{background:var(--brand)}.secondary{background:#fff;color:var(--dark);border-color:#b9d5dd}.danger{background:#fff;color:var(--bad);border-color:#efd3d7}.mini{border:0;background:transparent;color:var(--brand);font-weight:700;font-size:12px;padding:8px;white-space:nowrap}.row{display:flex;align-items:center;gap:10px;justify-content:space-between}.stack{display:flex;flex-direction:column;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.count{display:flex;flex-wrap:wrap;gap:8px}.chip{display:flex;align-items:center;gap:7px;border:1px solid #d8e6eb;border-radius:11px;padding:9px 10px;background:#fff;font-size:13px;min-width:0;cursor:pointer}.chip:has(input:checked){border-color:#18829a;background:#e7f5f7;color:#0b596f}.chip input{accent-color:var(--brand);width:16px;height:16px;flex-shrink:0;margin:0}.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:270px;overflow:auto}.chip-label{overflow-wrap:anywhere}.chip small{color:var(--muted)}.fieldtitle{font-size:14px;font-weight:800}.fieldblock{margin:17px 0 0;padding-top:15px;border-top:1px solid var(--line)}.count button{flex:1 0 54px;border:1px solid var(--line);background:white;padding:10px;border-radius:9px;color:var(--ink)}.count button[aria-pressed="true"]{background:var(--dark);color:white;border-color:var(--dark)}.availability{display:flex;align-items:center;justify-content:space-between;background:#edf6f8;padding:12px 14px;border-radius:11px;margin:18px 0 12px;font-size:13px}.availability b{font-size:20px;color:var(--dark)}.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#f8fafb;margin:8px 0;color:var(--ink)}.notice{background:#fff7e7;color:#72551b;padding:12px 15px;border-radius:11px;font-size:12px;line-height:1.7;margin-top:13px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fffffffa;backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:5;padding-bottom:max(7px,env(safe-area-inset-bottom));box-shadow:0 -2px 14px #234e6310}.nav-inner{max-width:750px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}.nav button{background:transparent;border:0;color:#6b828d;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:62px;justify-content:center}.nav button span{font-size:21px;line-height:1.35}.nav button[aria-current="page"]{color:var(--dark);font-weight:800}.nav button[aria-current="page"] span{background:#e0f2f5;border-radius:9px;width:38px;text-align:center}
@@ -29,7 +30,7 @@ h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.4;letter-spacing:.015em}h2{f
 <body>
 <div id="app" class="wrap" hidden>
 <header>
-  <div class="brand"><img src="./icon-192.png" alt="" onerror="this.hidden=true"><div><strong>MedPharm Academy</strong><small>薬剤師向け学習アプリ</small></div></div>
+  <div class="brand"><img src="./icon-192.png?v=4" alt="" onerror="this.hidden=true"><div><strong>MPA Learning</strong><small>内服抗がん剤</small></div></div>
   <span class="demo">テスト版</span>
 </header>
 <main id="view"></main>
@@ -43,7 +44,7 @@ h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.4;letter-spacing:.015em}h2{f
 </div>
 <div id="consentOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="consentHeading" hidden>
 <section class="consent">
-<div class="brand"><img src="./icon-192.png" alt="" onerror="this.hidden=true"><div><strong>MedPharm Academy</strong><small>薬剤師向け学習アプリ</small></div></div>
+<div class="brand"><img src="./icon-192.png?v=4" alt="" onerror="this.hidden=true"><div><strong>MPA Learning</strong><small>内服抗がん剤</small></div></div>
 <h1 id="consentHeading">ご利用にあたって</h1>
 <p class="muted">利用規約・免責事項をご確認ください。</p>
 <div id="terms" class="terms" tabindex="0">
@@ -64,7 +65,7 @@ h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.4;letter-spacing:.015em}h2{f
 // Public test data only. Replace with reviewed private/exported production data when ready.
 // Schema: {id,drug,group,category,text,answer,explanation,reference,url}
 const DEMO=true;
-const VERSION="mpa-demo-2";
+const VERSION="mpa-demo-4";
 const TERMS_VERSION="2027-01-demo1";
 const STORE_KEY="mpa-quiz-progress-v2";
 const CONSENT_KEY="mpa-quiz-consent";
