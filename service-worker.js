@@ -1,4 +1,4 @@
-const CACHE = 'mpa-quiz-demo-v2';
+const CACHE = 'mpa-quiz-demo-v3';
 const ASSETS = [
   './',
   './index.html',
