@@ -1,5 +1,5 @@
 // MPA PWA: cache the app shell, prefer a fresh HTML response online.
-const CACHE = 'mpa-quiz-demo-v5';
+const CACHE = 'mpa-quiz-demo-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-192.png?v=4', './icon-512.png?v=4', './icon-192.png?v=5', './icon-512.png?v=5', './icon-maskable-512.png?v=5'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
