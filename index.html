@@ -52,7 +52,7 @@ h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.4;letter-spacing:.015em}h2{f
 <h3>2. 情報の利用</h3><p>医薬品情報は改訂されることがあり、内容の正確性・最新性を保証するものではありません。実務で利用する場合は、必ず最新の電子添文、関連資料、施設の規程及び患者背景を確認してください。</p>
 <h3>3. 教材の取扱い</h3><p>問題、解説及びアプリの内容は個人の学習用です。権利者の許可なく、法令で認められる場合を除き、第三者への転載、再配布、販売等を行わないでください。</p>
 <h3>4. 学習記録・端末データ</h3><p>この試作版は回答履歴、ブックマーク及び同意状況を使用端末のブラウザ内に保存します。アカウント間や端末間の同期はありません。ブラウザのデータ削除により記録が消える場合があります。氏名・患者情報は入力しないでください。</p>
-<h3>5. テスト版</h3><p>掲載問題は機能検証用の架空データです。臨床情報として利用しないでください。正式提供時の利用条件、販売条件及びプライバシーに関する案内は別途整備します。</p>
+<h3>5. テスト版</h3><p>掲載問題は医薬品情報に基づく学習用のテスト版教材です。内容は精査中であり、個別患者の治療判断には利用しないでください。正式提供時の利用条件、販売条件及びプライバシーに関する案内は別途整備します。</p>
 </div>
 <label id="consentLabel" class="consent-label"><input id="agreeCheck" type="checkbox"><span>利用規約・免責事項を読み、同意します。</span></label>
 <button id="agreeButton" class="primary" disabled>同意してはじめる</button>
@@ -62,21 +62,20 @@ h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.4;letter-spacing:.015em}h2{f
 </div>
 <script>
 "use strict";
+(async function(){
 // Public test data only. Replace with reviewed private/exported production data when ready.
 // Schema: {id,drug,group,category,text,answer,explanation,reference,url}
 const DEMO=true;
-const VERSION="mpa-demo-4";
-const TERMS_VERSION="2027-01-demo1";
-const STORE_KEY="mpa-quiz-progress-v2";
+const VERSION="mpa-test-610-1";
+const TERMS_VERSION="2027-01-test610";
+const STORE_KEY="mpa-quiz-progress-610-v1";
 const CONSENT_KEY="mpa-quiz-consent";
 const cats=["作用機序","適応","用法・用量","副作用","相互作用","休薬・減量基準","服薬指導","検査・モニタリング","薬物動態"];
-const demoDrugs=[
- {drug:"デモ薬A",group:"分子標的薬（デモ）",facts:[["作用機序","設定上A受容体を阻害する。",true,"デモ薬Aは架空のA受容体を阻害する設定です。"],["用法・用量","設定上1日2回投与する。",false,"設定では1日1回です。"],["副作用","設定上、テスト症状Xが確認項目である。",true,"テスト症状Xを確認するという架空の設定です。"],["相互作用","設定上、テスト薬Zとの併用に注意する必要はない。",false,"テスト薬Zは注意対象という設定です。"],["検査・モニタリング","設定上、テスト検査Aを確認する。",true,"架空の検査Aが確認対象です。"],["休薬・減量基準","設定上、テスト条件Xで投与を継続する。",false,"テスト条件Xでは中断とする設定です。"]]},
- {drug:"デモ薬B",group:"分子標的薬（デモ）",facts:[["作用機序","設定上B受容体を活性化する。",false,"デモ薬Bは架空のB受容体を阻害する設定です。"],["適応","設定上、試験用途Bの対象である。",true,"試験用途Bを対象とする架空の設定です。"],["用法・用量","設定上、1日1回服用する。",false,"設定での服用回数は1日2回です。"],["服薬指導","設定上、服用時刻を一定にする。",true,"服用時刻を一定にする架空の設定です。"],["薬物動態","設定上、食事の影響を受けない。",false,"食事の影響がある設定です。"],["副作用","設定上、テスト症状Yの確認が必要である。",true,"テスト症状Yを確認する設定です。"]]},
- {drug:"デモ薬C",group:"細胞障害性薬（デモ）",facts:[["適応","設定上、試験用途Cを対象とする。",true,"試験用途Cを対象とする架空の設定です。"],["相互作用","設定上、テスト薬Aとの併用に注意する必要はない。",false,"テスト薬Aは注意対象とする設定です。"],["休薬・減量基準","設定上、テスト条件Yで休薬する。",true,"テスト条件Yで休薬する架空の設定です。"],["用法・用量","設定上、休薬期間はない。",false,"休薬期間を設ける架空の設定です。"],["検査・モニタリング","設定上、テスト検査Cを確認する。",true,"架空のテスト検査Cを確認する設定です。"],["薬物動態","設定上、テスト代謝経路Aを通る。",false,"架空の代謝経路Cを通る設定です。"]]},
- {drug:"デモ薬D",group:"細胞障害性薬（デモ）",facts:[["作用機序","設定上、試験標的Dに作用する。",true,"試験標的Dに作用する架空の設定です。"],["服薬指導","設定上、テスト条件Dで記録は不要である。",false,"テスト条件Dでは服用を記録する設定です。"],["副作用","設定上、テスト症状Zを確認する。",true,"架空の症状Zを確認する設定です。"],["相互作用","設定上、テスト薬Zによる影響はない。",false,"テスト薬Zによる影響がある設定です。"],["検査・モニタリング","設定上、テスト検査Dが必要である。",true,"架空の検査Dが必要な設定です。"],["休薬・減量基準","設定上、テスト条件Dで休薬は不要である。",false,"テスト条件Dでは休薬する設定です。"]]}
-];
-const QUESTIONS=demoDrugs.flatMap((d,i)=>d.facts.map((f,j)=>({id:"demo-"+(i+1)+"-"+(j+1),drug:d.drug,group:d.group,category:f[0],text:d.drug+"は、"+f[1],answer:f[2],explanation:f[3]+" 医薬品としての実際の情報ではありません。",reference:"機能検証用の架空設定",url:""})));
+const response = await fetch("./questions.json", {cache:"no-store"});
+if (!response.ok) throw new Error("問題データの取得に失敗しました");
+const raw = await response.json();
+if (!Array.isArray(raw) || raw.length !== 610 || new Set(raw.map(q=>q.id)).size !== raw.length || raw.some(q=>typeof q.answer!=="boolean" || !q.question || !q.drug || !q.drugGroup || !q.category || !q.explanation)) throw new Error("問題データの形式が正しくありません");
+const QUESTIONS = raw.map(q=>({id:String(q.id),drug:q.drug,group:q.drugGroup,category:q.category,text:q.question,answer:q.answer,explanation:q.explanation,reference:q.reference||"",url:(q.reference||"").match(/https:\/\/[^\s｜]+/)?.[0]||""}));
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[x]));
 function read(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch(e){return fallback}}
@@ -96,7 +95,7 @@ function html(v){$("view").innerHTML=v;window.scrollTo({top:0,behavior:"instant"
 function nav(page){current=page;$("nav").hidden=page==="quiz";document.querySelectorAll("[data-nav]").forEach(b=>{if(b.dataset.nav===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
 function leaveQuiz(){if(session&&session.index<session.questions.length&&!session.complete&&!confirm("現在の出題を終了しますか？回答済みの学習記録は保存されます。"))return false;session=null;return true}
 function navigate(page){if(current==="quiz"&&!leaveQuiz())return;nav(page);if(page==="home")home();else if(page==="review")review();else if(page==="stats")stats();else if(page==="settings")settings();else if(page==="filter")renderFilter()}
-function home(){const m=metrics();html(`<section class="hero"><h1>今日も一歩、<br>知識を深めよう。</h1><p>あなたのペースで、薬剤師の学びを。</p><div class="hero-stats"><div><span>学習済み</span><b>${m.seen}<small> / ${QUESTIONS.length}問</small></b></div><div><span>正答率</span><b>${rate(m)}</b></div><div><span>要復習</span><b>${m.wrong}<small>問</small></b></div></div><div class="progress" aria-label="学習進捗"><i style="width:${m.seen/QUESTIONS.length*100}%"></i></div></section><div class="section-title"><h2>学習をはじめる</h2></div><div class="modes"><button class="mode" data-action="random"><span class="symbol">⤨</span><strong>ランダム</strong><small>すべての問題から出題</small></button><button class="mode" data-action="filter"><span class="symbol">≡</span><strong>条件を選ぶ</strong><small>薬剤群・薬剤・分野</small></button><button class="mode" data-action="wrong"><span class="symbol">↻</span><strong>間違い復習</strong><small>${m.wrong}問</small></button><button class="mode" data-action="saved"><span class="symbol">☆</span><strong>ブックマーク</strong><small>${m.saved}問</small></button></div><div class="notice">テスト版：架空の24問を使って機能を確認できます。正式版の610問は未搭載です。</div>`)}
+function home(){const m=metrics();html(`<section class="hero"><h1>今日も一歩、<br>知識を深めよう。</h1><p>あなたのペースで、薬剤師の学びを。</p><div class="hero-stats"><div><span>学習済み</span><b>${m.seen}<small> / ${QUESTIONS.length}問</small></b></div><div><span>正答率</span><b>${rate(m)}</b></div><div><span>要復習</span><b>${m.wrong}<small>問</small></b></div></div><div class="progress" aria-label="学習進捗"><i style="width:${m.seen/QUESTIONS.length*100}%"></i></div></section><div class="section-title"><h2>学習をはじめる</h2></div><div class="modes"><button class="mode" data-action="random"><span class="symbol">⤨</span><strong>ランダム</strong><small>すべての問題から出題</small></button><button class="mode" data-action="filter"><span class="symbol">≡</span><strong>条件を選ぶ</strong><small>薬剤群・薬剤・分野</small></button><button class="mode" data-action="wrong"><span class="symbol">↻</span><strong>間違い復習</strong><small>${m.wrong}問</small></button><button class="mode" data-action="saved"><span class="symbol">☆</span><strong>ブックマーク</strong><small>${m.saved}問</small></button></div><div class="notice">テスト版：内服抗がん剤610問を収録しています。内容は精査中です。</div>`)}
 function filterPool(){return QUESTIONS.filter(q=>filter.groups.has(q.group)&&filter.drugs.has(q.drug)&&filter.cats.has(q.category))}
 function initFilter(mode){filter={groups:new Set(groups),drugs:new Set(drugs),cats:new Set(categories),n:10,search:"",mode};nav("filter");renderFilter()}
 function chips(type,values){return values.map(v=>`<label class="chip"><input type="checkbox" data-filter="${type}" value="${esc(v)}" ${filter[type].has(v)?"checked":""}><span class="chip-label">${esc(v)}</span></label>`).join("")||'<p class="tiny">該当なし</p>'}
@@ -121,7 +120,8 @@ $("view").addEventListener("input",e=>{if(e.target.id==="drugSearch"){filter.sea
 $("view").addEventListener("click",e=>{let b=e.target.closest("button");if(!b||b.disabled)return;if(b.hasAttribute("data-answer"))return answer(b.dataset.answer==="true");if(b.hasAttribute("data-num")){filter.n=b.dataset.num==="all"?"all":Number(b.dataset.num);document.querySelectorAll("[data-num]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.num===b.dataset.num)));return updateAvailable()}if(b.hasAttribute("data-all")){const t=b.dataset.all,vals=t==="groups"?groups:t==="drugs"?drugs:categories;filter[t]=filter[t].size===vals.length?new Set():new Set(vals);return renderFilter()}if(b.hasAttribute("data-unbookmark")){update(b.dataset.unbookmark,{bookmarked:false});return review()}
 switch(b.dataset.action){case"home":return navigate("home");case"random":return initFilter("random");case"filter":return initFilter("custom");case"start":return start(filterPool(),filter.n,"home");case"wrong":return start(QUESTIONS.filter(q=>entry(q.id).last===false),"all","review");case"saved":return start(QUESTIONS.filter(q=>entry(q.id).bookmarked),"all","review");case"exit":if(leaveQuiz())navigate(returnTo);return;case"bookmark":{let q=session.questions[session.index];update(q.id,{bookmarked:!entry(q.id).bookmarked});return quiz()}case"next":return next();case"retry":return start(QUESTIONS.filter(q=>session.results.some(r=>r.id===q.id&&!r.correct)),"all","review");case"finish":session=null;return navigate("home");case"terms":return showTerms(true);case"reset":if(confirm("すべての回答履歴とブックマークを削除しますか？")){data=blank();persist();settings()}return}});
 $("consentHeading").setAttribute("tabindex","-1");if(read(CONSENT_KEY,null)?.version===TERMS_VERSION){enter()}else showTerms();
-if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(console.warn)})}
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("./service-worker.js").catch(console.warn)}
+})().catch(error=>{console.error(error);document.getElementById("app").hidden=false;document.getElementById("nav").hidden=true;document.getElementById("view").innerHTML='<div class="card"><h2>問題データを読み込めませんでした</h2><p>通信環境と questions.json の配置を確認し、再読み込みしてください。</p><button class="primary" onclick="location.reload()">再読み込み</button></div>';});
 </script>
 </body>
 </html>
